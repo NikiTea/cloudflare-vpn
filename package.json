@@ -1,0 +1,10 @@
+{
+  "name": "weather-notes-cf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "powershell -NoProfile -Command \"$env:XDG_CONFIG_HOME = Join-Path $PWD '.cf-auth'; npx --yes wrangler login --device --browser=false\"",
+    "deploy": "node deploy.mjs"
+  }
+}
