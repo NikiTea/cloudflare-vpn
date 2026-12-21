@@ -1,5 +1,9 @@
 # Бесплатный обход блокировки 16 КБ: Cloudflare Pages + Gcore Free CDN + BPB Worker Panel
 
+**Хотите настроить через графический интерфейс?** [Скачать VPN Builder для Windows, macOS или Linux](https://github.com/NikiTea/vpn-builder/releases/latest). Мастер разворачивает BPB в вашем аккаунте Cloudflare, помогает настроить Gcore и выдаёт QR-код для телефона. [Выбрать файл для своей системы](https://github.com/NikiTea/vpn-builder#vpn-builder).
+
+Для ручной настройки продолжайте по инструкции ниже.
+
 Готовый шаблон для развёртывания прокси-панели **BPB Worker Panel v5.1.1**
 (VLESS + WebSocket + TLS + Fragment) на бесплатном Cloudflare Pages со второго
 аккаунта Cloudflare и обхода ограничения Cloudflare через бесплатный Gcore CDN.
