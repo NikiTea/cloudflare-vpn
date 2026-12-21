@@ -1,6 +1,8 @@
-# Бесплатный обход блокировки 16 КБ: Cloudflare Pages + Gcore Free CDN + BPB Worker Panel
+# Личный прокси на Cloudflare Pages с Gcore CDN и BPB Worker Panel
 
-**Хотите настроить через графический интерфейс?** [Скачать VPN Builder для Windows, macOS или Linux](https://github.com/NikiTea/vpn-builder/releases/latest). Мастер разворачивает BPB в вашем аккаунте Cloudflare, помогает настроить Gcore и выдаёт QR-код для телефона. [Выбрать файл для своей системы](https://github.com/NikiTea/vpn-builder#vpn-builder).
+**[Скачать VPN Builder для Windows, macOS или Linux](https://nikitea.github.io/vpn-builder/)** · [Сборки на GitHub](https://github.com/NikiTea/vpn-builder/releases/latest)
+
+Мастер разворачивает BPB в вашем аккаунте Cloudflare, помогает настроить Gcore и выдаёт QR-код для телефона. Перед установкой можно [посмотреть четыре шага со снимками экрана](https://nikitea.github.io/vpn-builder/#setup). Встроенный клиент работает как системный прокси.
 
 Для ручной настройки продолжайте по инструкции ниже.
 
@@ -16,21 +18,20 @@
 
 ## Зачем нужна эта связка
 
-1. **BPB Worker Panel**deploy-ится на Cloudflare Pages (Advanced Mode, `_worker.js`)
+1. **BPB Worker Panel** разворачивается на Cloudflare Pages (Advanced Mode, `_worker.js`)
    + Cloudflare KV на бесплатном тарифе. Панель управляет конфигами и выдаёт
    base64-подписки для клиентов (Hiddify, Happ, v2rayN/v2rayNG и др.).
-2. **Проблема:** на бесплатном тарифе Cloudflare ответы больше ~16 КБ режутся/
-   блокируются — base64-подписка (несколько конфигов) просто не проходит. Кроме
-   того, адрес вида `<project>.pages.dev` может резаться провайдером.
-3. **Решение:** перед вашим доменом ставится бесплатный ресурс **Gcore Free CDN**
-   (лимит ~1 ТБ/мес). Цепочка получается такая:
+2. **Почему упоминают 16 КБ?** В некоторых сетях соединение может обрываться
+   после передачи примерно 16 КБ. [Cloudflare описывает это поведение сети](https://blog.cloudflare.com/russian-internet-users-are-unable-to-access-the-open-internet/).
+   В [лимитах Workers](https://developers.cloudflare.com/workers/platform/limits/) для тела ответа такой границы нет.
+3. **Роль Gcore.** CDN служит промежуточным узлом. До создания ресурса проверьте
+   [условия бесплатного тарифа и стоимость превышения лимита](https://gcore.com/cdn/free-content-delivery-network).
 
    ```
    клиент → Gcore CDN (<ваш-ресурс>.gcorecdn.com) → ваш домен (Cloudflare) → BPB-worker
    ```
 
-   Gcore работает как реле без 16-КБ-ограничения, а домен за Cloudflare скрывает
-   настоящий адрес Pages-проекта.
+   Доступность такой схемы зависит от сети, региона и правил обоих провайдеров.
 4. Скрипт `deploy.mjs` делает всё автоматически: создаёт KV-namespace и Pages-проект,
    генерирует секреты (UUID, пароль, `securePath`) в локальный `bpb-state.json`,
    собирает `dist/_worker.js` с обёрткой-эндпоинтом `/<securePath>/gcore`
