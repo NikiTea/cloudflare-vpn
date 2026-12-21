@@ -1,8 +1,10 @@
 # Личный прокси на Cloudflare Pages с Gcore CDN и BPB Worker Panel
 
-**[Скачать VPN Builder для Windows, macOS или Linux](https://nikitea.github.io/vpn-builder/)** · [Сборки на GitHub](https://github.com/NikiTea/vpn-builder/releases/latest)
+**[Скачать VPN Builder 1.2.2 для Windows, macOS или Linux](https://nikitea.github.io/vpn-builder/)** · [Сборки на GitHub](https://github.com/NikiTea/vpn-builder/releases/latest)
 
 Мастер разворачивает BPB в вашем аккаунте Cloudflare, помогает настроить Gcore и выдаёт QR-код для телефона. Перед установкой можно [посмотреть четыре шага со снимками экрана](https://nikitea.github.io/vpn-builder/#setup). Встроенный клиент работает как системный прокси.
+
+В [версии 1.2.2](https://github.com/NikiTea/vpn-builder/releases/tag/v1.2.2) появился экран **«Мой VPN»**. Если подписка открывается, но соединение не работает, нажмите **«Проверить подключение»**. Приложение отдельно покажет доступность подписки и узлов Gcore, а при включённом прокси проверит и запрос через него. [Посмотреть экран с тестовыми данными](https://nikitea.github.io/vpn-builder/step-4.png).
 
 Для ручной настройки продолжайте по инструкции ниже.
 
