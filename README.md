@@ -1,16 +1,16 @@
-# Личный прокси на Cloudflare Pages с Gcore CDN и BPB Worker Panel
+# Свой VPN за 4 шага с VPN Builder
 
-**[Скачать VPN Builder 1.2.2 для Windows, macOS или Linux](https://nikitea.github.io/vpn-builder/)** · [Сборки на GitHub](https://github.com/NikiTea/vpn-builder/releases/latest)
+**Свой VPN за 4 простых шага.** Без кода, аренды сервера и платной подписки на VPN. Скачайте бесплатное приложение с открытым кодом (MIT) для Windows, macOS или Linux. Чтобы подключить телефон, отсканируйте личный QR-код в совместимом клиенте.
 
-Мастер разворачивает BPB в вашем аккаунте Cloudflare, помогает настроить Gcore и выдаёт QR-код для телефона. Перед установкой можно [посмотреть четыре шага со снимками экрана](https://nikitea.github.io/vpn-builder/#setup). Встроенный клиент работает как системный прокси.
+**До настройки** проверьте, разрешён ли ваш сценарий. Нужны аккаунты Cloudflare и Gcore. [Пункт 2.2.1(j) условий Cloudflare](https://www.cloudflare.com/terms/) запрещает предоставлять VPN и аналогичные прокси-сервисы без прямого письменного разрешения. Развёртывайте сервис только при наличии права на это. Бесплатное использование зависит от условий, тарифов и квот обоих провайдеров. [Тарифы Gcore](https://gcore.com/pricing/edge-network).
 
-В [версии 1.2.2](https://github.com/NikiTea/vpn-builder/releases/tag/v1.2.2) появился экран **«Мой VPN»**. Если подписка открывается, но соединение не работает, нажмите **«Проверить подключение»**. Приложение отдельно покажет доступность подписки и узлов Gcore, а при включённом прокси проверит и запрос через него. [Посмотреть экран с тестовыми данными](https://nikitea.github.io/vpn-builder/step-4.png).
+**[Скачать для Windows, macOS или Linux](https://nikitea.github.io/vpn-builder/)** · [Актуальный релиз](https://github.com/NikiTea/vpn-builder/releases/latest) · [Четыре шага со снимками экрана](https://nikitea.github.io/vpn-builder/#setup)
 
-Для ручной настройки продолжайте по инструкции ниже.
+По умолчанию используется системный прокси. Отдельные приложения могут подключаться напрямую. В режиме TUN охват зависит от настроек маршрутизации. [Программа и документация](https://github.com/NikiTea/vpn-builder) находятся в отдельном репозитории.
 
-Готовый шаблон для развёртывания прокси-панели **BPB Worker Panel v5.1.1**
-(VLESS + WebSocket + TLS + Fragment) на бесплатном Cloudflare Pages со второго
-аккаунта Cloudflare и обхода ограничения Cloudflare через бесплатный Gcore CDN.
+## Ручная настройка для разрешённых сценариев
+
+Здесь находится шаблон BPB Worker Panel v5.1.1 для Cloudflare Pages и Gcore CDN.
 
 Репозиторий содержит **только чистый шаблон**: `package.json`, `deploy.mjs`,
 `.gitignore` и этот `README.md`. Все секреты, домены и идентификаторы генерируются
